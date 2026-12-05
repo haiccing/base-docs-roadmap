@@ -1,0 +1,20 @@
+{
+  "name": "base-docs-roadmap",
+  "description": "Documentation package: the haicc platform's roadmap, the order of the work and the current work, beside the vision; its plan, product, backlog and tasks.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "docs": true,
+  "modules": [
+    "pear-full-square/mrepo-base-info",
+    "pear-full-square/pkgm-base-check"
+  ],
+  "template": {
+    "repository": "haiccing/base-docs-package",
+    "commit": "9fe381361d76328ed1196661fe07150654eff6c0"
+  },
+  "scripts": {
+    "test": "bare test/run.js"
+  }
+}

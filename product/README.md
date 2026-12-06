@@ -43,7 +43,7 @@ it; the tasks that take it further are named.
    `xpath-phase-2`, `crud` (`backlog/`).
 4. **Software units**: self-contained components running on a node;
    managing IoT devices is one thing units do.
-   Built: packages, self-contained and sealed, each a protocol, deployed
+   Built: packages, sealed, each a protocol, deployed
    as mrepos and service managed (`base-docs-package`,
    `base-package-boot`, `base-package-service`); the three platforms for
    the component types (`base-docs-haicc`, "Platforms"). Not started:

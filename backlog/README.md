@@ -24,7 +24,6 @@ consultation.
 - `external-request-api`: what the outside may ask, designed, not hard-coded, to discuss (`splectrum/roadmap-2` `tasks/external-request-api/`).
 - `headers`: a request's headers, to plan with the human (`splectrum/roadmap-2` `tasks/headers/`).
 - `install-tests`: each package's tests and examples as transient installs, to build, later (`splectrum/roadmap-2` `tasks/install-tests/`).
-- `installable-packages`: each package installable on its own, asked, to be resolved separately from `ring-test`, which found it (`splectrum/roadmap-2` `tasks/installable-packages/`).
 - `json-attachments`: an attachment's content as a JSON physical type by default, asked, on the backlog (`splectrum/roadmap-2` `tasks/json-attachments/`).
 - `log-viewer-replicated`: the log viewer on replicated data, and how a topic replicates, parked, written up to be done later (`splectrum/roadmap-2` `tasks/log-viewer-replicated/`).
 - `modules-tool`: a mini tool for the modules kept, done by hand until then (`splectrum/roadmap-2` `tasks/modules-tool/`).

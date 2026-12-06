@@ -14,7 +14,7 @@ phases' and those beside the phases are read in `splectrum/roadmap-2`
 
 ## Phase 1
 
-The dev tooling first, then the workbench operational.
+The dev tooling first, the minimal installs, then the workbench operational.
 
 Reordered: SPLectral's stage 1 designed and approved, its
 implementation then parked; the dev tooling first, to improve the way
@@ -23,8 +23,9 @@ Claude works.
 | | label | done when |
 |---|---|---|
 | 1 | [`dev-tooling`](../tasks/dev-tooling/) | the dev tooling, request reporting and feedback extraction and analysis: an install's requests reported, the feedback recorded on them extracted and analysed; Claude in the center, its user and its creator; to improve the way Claude works, by measures Claude proposes and prioritises, the hand-off loop and the context lost at compaction among them |
-| 2 | [`splectral`](../tasks/splectral/) | its stage 1 designed and approved, then parked; built after the dev tooling: SPLectral on today's runtime, an app platform deploying its components; the help viewer and the log viewer after it |
-| 3 | [`base-solution-workbench`](../tasks/base-solution-workbench/), [`workbench-operational`](../tasks/workbench-operational/) | one command on a fresh install deploys the workbench; its commission deploys the docs mrepo and SPLectral below it, each in service (container and swarm out of its list until they are built) |
+| 2 | [`minimal-installs`](../tasks/minimal-installs/), [`boot-boot`](../tasks/boot-boot/) | each package tackled a minimal install: deployed, complete in documentation and types, a self-contained unit; no references between packages |
+| 3 | [`splectral`](../tasks/splectral/) | its stage 1 designed and approved, then parked; built after the dev tooling: SPLectral on today's runtime, an app platform deploying its components; the help viewer and the log viewer after it |
+| 4 | [`base-solution-workbench`](../tasks/base-solution-workbench/), [`workbench-operational`](../tasks/workbench-operational/) | one command on a fresh install deploys the workbench; its commission deploys the docs mrepo and SPLectral below it, each in service (container and swarm out of its list until they are built) |
 
 Done when one command installs the workbench, the docs mrepo and
 SPLectral in service, every test of the active packages passing, and

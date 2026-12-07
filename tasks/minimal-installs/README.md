@@ -4,8 +4,13 @@ Each package tackled a minimal install: deployed, complete in documentation and 
 
 ## Where it stands
 
-- **Where it stands** (2026-12-05): settled with the human, not
-  started. Taken up from `dev-tooling`'s ask, the documentation
+- **Where it stands** (2026-12-06): started. Its first minimal
+  install, `base-runtime-minimal` deployed alone by the minimal boot
+  (`base-boot-boot`): it unpacks itself and starts its runtime last,
+  every step a record in the runtime plane's done; a host with no
+  engine, taking no requests yet. Next, `base-docs-uri` deployed with
+  it. Before that (2026-12-05): settled with the human. Taken up from
+  `dev-tooling`'s ask, the documentation
   packages installing and their rules evaluated; the packages listed by
   their documentation's complexity, and the references between them
   analysed (423 in prose: the functional packages almost clean, the

@@ -4,12 +4,14 @@
 
 ## Where it stands
 
-- **Where it stands** (2026-12-05): parked by the human, its plan and
-  its opening cold review kept (not signed off: five musts, among them
-  the README check's mode and the copies the packages carry). Off the
-  boot's path: the minimal boot does folder operations only and carries
-  no `mycelium-git`. A pending required change, taken up when
-  `mycelium-git` is dealt with.
+- **Where it stands** (2026-12-06): done, as step 1a of the
+  deployment of `base-docs-uri` (the runtime and the unpacking commit
+  through `mycelium-git`): the walk `mycelium-git`'s own (`lib/repo.js`,
+  `walk`), `mycelium-xpath` the query alone; its brief reviewed on
+  Fable, built by an agent from cold, closed by its closing review on
+  Opus. With the active list, only the active packages were rebuilt:
+  `mycelium-xpath` left them; the released packages keep their
+  copies.
 
 ## Settled
 

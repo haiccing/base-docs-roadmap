@@ -97,7 +97,7 @@ From the opening review (Fable; the human, 2026-12-03: "I agree").
   `schemas/`, the paths `/records`, `/record/<key>`, `/structure`,
   `/stream`; `mrepo-base-request`'s `queueOf`, `keyed`;
   `mycelium-value-avro` (workspaces, lock, link; its archiving asked;
-  the development environment's `CLAUDE.md`, "Retiring now"; the local agent's "Removed").
+  its `pending`; the local agent's "Removed").
 - **The how-tos**: `program` on SPLectral itself (`service/stop`,
   `service/start`, `splectral/status`), `watch` folded into it;
   `platform` deploying a plain service mrepo through SPLectral and
@@ -117,10 +117,8 @@ From the opening review (Fable; the human, 2026-12-03: "I agree").
 
 From the re-review (Opus; the human, 2026-12-03: "Yes, apply").
 
-- **Two more removals**: `mycelium-container-document` (its last active
-  user the side queues; out of the runtime package's modules; its
-  known issue settled) and `runtime/lay` (its one user
-  `splectral/install`), with their pages (C).
+- **One more removal**: `runtime/lay` (its one user
+  `splectral/install`), with its pages (C).
 - **The service state in the lines**: the recorded one, its topic's
   latest, not a live one; `…, running, its service started.`, `…, no
   service.`; filtered as the other fields (`[service='started']`, the
@@ -147,7 +145,7 @@ From the re-review (Opus; the human, 2026-12-03: "Yes, apply").
   `base-docs-haicc` (SPLectral, plane), the how-to `platform`'s page,
   `base-linux-haicc` `test/README.md`, `runtime/lay`'s pages, the pages
   naming `mycelium-value-avro` (the vision, `base-docs-avro`, the
-  schemas how-to), the development environment's `CLAUDE.md`, "Retiring now", known-issues.
+  schemas how-to), known-issues.
 
 ## Actions by file
 
@@ -163,13 +161,12 @@ From the re-review (Opus; the human, 2026-12-03: "Yes, apply").
   its pages and tests (the page from a stand-in answer, an mrepo not
   running / not reached / no service, the boot not answering, the
   port taken, the program's state). Commit.
-- **C. `mrepo-base-request`, `mrepo-base-runtime`, the retiring
-  modules**: `queueOf` and `keyed` removed (their tests and pages);
-  `runtime/lay` removed (its page, its config, its tests);
-  `mycelium-container-document` and `mycelium-value-avro` out of the
-  workspace (`package.json`, the lock, `node_modules` links; the
-  runtime package's `modules`), the development environment's `CLAUDE.md`, "Retiring now", the
-  local agent's "Removed", their archiving asked. Commit.
+- **C. `mrepo-base-request`, `mrepo-base-runtime`,
+  `mycelium-value-avro`**: `queueOf` and `keyed` removed (their tests
+  and pages); `runtime/lay` removed (its page, its config, its tests);
+  `mycelium-value-avro` out of the workspace (`package.json`, the lock,
+  `node_modules` links), the local agent's "Removed", its archiving
+  asked. Commit.
 - **D. `base-package-splectral`**: `mrepo/` on today's forms (its list
   with `haici`, its laid records as the service package's, its hooks);
   `protocol.js` (`status`); `principal`; out of `parked.js`; `mounted`

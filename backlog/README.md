@@ -27,6 +27,8 @@ consultation.
 - `json-attachments`: an attachment's content as a JSON physical type by default, asked, on the backlog (`splectrum/roadmap-2` `tasks/json-attachments/`).
 - `log-viewer-replicated`: the log viewer on replicated data, and how a topic replicates, parked, written up to be done later (`splectrum/roadmap-2` `tasks/log-viewer-replicated/`).
 - `modules-tool`: a mini tool for the modules kept, done by hand until then (`splectrum/roadmap-2` `tasks/modules-tool/`).
+- `package-builder`: a package of its own, `base-package-builder`, planned: the tools a package is set up, created and maintained with (a new package from its criteria, the template kept, its modules assembled, its dispatcher, its bundle, its generic checks), today's `tools/` and `pkgm-base-manager`'s used part moved into it.
+- `packages-and-modules`: which package a module belongs to (`principal`, `base-docs-package`), now that a module can be carried by an active package before its own package exists: `base-package-unpack` and `base-request-read-only`, carried by `base-runtime-minimal`, have none; raised by the closing review of `uri-deploy`'s step 1b-ii, a follow-on task with the human (2026-12-07).
 - `physical-mode`: what the physical reading is, future work, its exact nature still to be discussed with the human (`splectrum/roadmap-2` `tasks/physical-mode/`).
 - `pre-boot-check`: the sources checked before a cold boot, the download's safeguards, the image pull at the boundary, asked, for later (`splectrum/roadmap-2` `tasks/pre-boot-check/`).
 - `release-signing`: bundles signed and the manifest checked against the publisher's key, deferred (`splectrum/roadmap-2` `tasks/release-signing/`).

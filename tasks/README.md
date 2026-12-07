@@ -10,6 +10,7 @@ Where each stands is said in it. How a task reads: `base-docs-hdlc`,
 - [dev-tooling](dev-tooling/)
 - [minimal-installs](minimal-installs/)
 - [boot-boot](boot-boot/)
+- [module-names](module-names/)
 - [git-without-xpath](git-without-xpath/)
 - [splectral](splectral/)
 - [base-solution-workbench](base-solution-workbench/)

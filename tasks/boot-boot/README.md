@@ -8,10 +8,15 @@ The boot program a package of its own, `base-boot-boot`: a minimal deploy enviro
   `base-boot-boot` (`haiccing`, the program) and its module
   `base-boot-boot` (`pear-full-square`), proven on stand-in packages
   (its plan reviewed on Fable, re-reviewed on Opus; built by an agent
-  from cold; closed by its closing review on Opus, signed off); nothing
-  else changed. No package answers its `deploy` yet: each is brought to
-  it one at a time, vertically, as the single package deployments
-  (`minimal-installs`) go. Left as ripples: `base-docs-haicc`, "Terms",
+  from cold; closed by its closing review on Opus, signed off). Its
+  second, step 1b-i of the deployment of `base-docs-uri` (2026-12-06):
+  the boot calls a package's `/deploy` (the dispatcher runs its
+  `deploy.js`, `/deploy` reserved), takes `<org>/<package> [<name>]`,
+  and links the deployment from its own folder, `boot/boot/<name>/`.
+  Each package is brought to its `/deploy` one at a time, vertically,
+  as the single package deployments (`minimal-installs`) go: the first,
+  `base-runtime-minimal` (step 1b-ii), unpacks itself and starts its
+  runtime last (below, "Settled"). Left as ripples: `base-docs-haicc`, "Terms",
   namespace (a `boot` namespace beside `local`) and sources
   (`<work>/sources/` beside `sources.list`).
 
@@ -30,11 +35,13 @@ The boot program a package of its own, `base-boot-boot`: a minimal deploy enviro
   boot mrepo stays `base-component-boot`, the high functionality boot.
 - **A PC's initial boot**: `base-boot-boot` installs and runs several
   operating systems; more than one active at a time.
-- **A named OS**: a package given, deployed under a name given at
-  deploy, not its type.
+- **A named OS**: a package given, deployed under a name, given at
+  deploy or else the package's name (`haiccing/base-runtime-minimal`
+  gives `base-runtime-minimal`).
 - **Cascading namespaces, each level separate**: `boot` the top
-  namespace; what `base-boot-boot` deploys `boot/<name>` (the more
-  evolved boot `boot/boot`, a package deployment `boot/uri`); a fully
+  namespace; what `base-boot-boot` deploys `boot/<name>` (a package
+  deployment `boot/uri`; `boot/boot` the minimal boot's own folder, no
+  mrepo, no git, not a name: refused); a fully
   functional deployment acts as an OS, a namespace for the mrepos it
   deploys, `<name>/<mrepo>`, and so on down; a solution the same way.
   The folders by unique URI: `<work>/mrepos/boot/boot/`,
@@ -46,8 +53,17 @@ The boot program a package of its own, `base-boot-boot`: a minimal deploy enviro
 - **The template's tests the same everywhere**: its bundle carries the
   template's test modules as every package's does.
 - **Each package unpacks itself into a deployment** (self-containment):
-  a package provides the functionality, behind its program entry,
-  `run.js`, invoked with `deploy`; the minimal boot's deploy invokes it.
+  a package provides the functionality, behind its `/deploy` entry (its
+  dispatcher calling its `deploy.js`: a package needs no program to be
+  deployed); the minimal boot invokes it, `bare <placed bundle> /deploy
+  <deployment folder>`, refusing a package with no `deploy` in its
+  entries.
+- **Reached through `boot/boot`, by folders**: once the package's deploy
+  has exited 0, the boot's last step, `link`, makes the position
+  `boot/boot/<name>/` holding `link.json`, `{ "uri": "boot/<name>" }`;
+  a deploy that fails makes no link, a rerun repairs one. Nothing reads
+  it yet (the sender comes with the haicc plane): an mrepo's link in its
+  folder form.
 - **The boot places the given package, then invokes it there**: the
   deployment's `packages/` made, the given bundle put in, its addons
   linked (from its entry in the sources' manifest), its deploy invoked
@@ -57,8 +73,8 @@ The boot program a package of its own, `base-boot-boot`: a minimal deploy enviro
   invokes the runtime, from the runtime package.
 - **No boot runtime**: the minimal boot is a program, run and ended; it
   deploys packages whenever it is invoked.
-- **The `haicc` command**: `haicc boot/deploy <name> <package>`, at the
-  machine level; in this task's first step the app unchanged, the boot
+- **The `haicc` command**: `haicc boot/deploy <org>/<package> [<name>]`,
+  at the machine level; in this task's first step the app unchanged, the boot
   run with Bare.
 - **Sourcing apart from the sources** (air-gapped): sourcing the
   packages (a download, a development build) is the boundary, outside;
@@ -68,6 +84,12 @@ The boot program a package of its own, `base-boot-boot`: a minimal deploy enviro
   nothing recorded.
 - **The `avro` layer filled at deploy**: a later step
   (`minimal-installs`, "Open").
+- **The runtime package's part, invoked last** (built, 1b-ii): the
+  package's own unpacking (`base-package-unpack`) makes the repository
+  from the folders, then starts the runtime, `base-runtime-minimal`, as
+  its own process, detached; ready once its `runtime/start` record is
+  committed on the runtime plane's `done`, bounded; no boot hook. Its
+  deploy answers deployed, or why not.
 - **Its repositories**, `haiccing/base-boot-boot` and
   `pear-full-square/base-boot-boot`, created by the human.
 - **Modules named as packages are** (the human): family, kind, name;
@@ -86,12 +108,10 @@ The boot program a package of its own, `base-boot-boot`: a minimal deploy enviro
 
 By Claude, not yet agreed:
 
-- **The runtime package's part, invoked last**: it makes the repository
-  from the folder, starts the runtime as its own process, waits for its
-  `boot` hook, and answers booted or why not.
 - **A listed package invoked imported**: its `deploy.js` (the
   `/deploy` entry, imported, as the runtime takes `/protocol`), from its
-  placed bundle; only the given package through `run.js`.
+  placed bundle; only the given package as a program, `bare <bundle>
+  /deploy <folder>`.
 - **Its own record**: each action of the minimal boot recorded as a
   plain record in its folder, its execution data.
 - **The fixtures** to `base-solution-boot`, the solution wrapping the
@@ -101,23 +121,17 @@ By Claude, not yet agreed:
 
 Each taken up when what it is in is dealt with:
 
-- **The `haicc` app**: `boot/deploy` taking a name and a package, run
+- **The `haicc` app**: `boot/deploy` taking a package and a name, run
   with `base-boot-boot`; a named OS reached by its unique URI; its
   sourcing writing into `<work>/sources/`, `sources.list` gone.
-- **The packages deployed**: each with its `deploy`, behind `run.js`;
-  the runtime package's entry making its repository from the folder and
-  starting the runtime; the recorded source folders gone from the
-  packages manifest.
-- **`base-docs-package`**: `deploy.js` described as built (no package
-  has one, nothing calls it); "A target first runs that entry" (for
-  `/protocol` and `/deploy` the dispatcher prints the module's exports);
-  "No install code in a unit: building an mrepo is the framework's",
-  read against each package unpacking itself.
+- **The packages deployed**: each with its `deploy.js`, behind
+  `/deploy`; the runtime package's entry making its repository from the
+  folder and starting the runtime; the recorded source folders gone
+  from the packages manifest.
 - **Validation's principal ring** (`base-docs-package`, `principal`;
   `base-docs-hdlc`, "Validation", "A step's inputs from its change"):
   horizontal, against the vertical approach.
-- **`mycelium-git`**: its import of `mycelium-xpath` (task
-  `git-without-xpath`, parked); its name, substrate under mycelium, and
+- **`mycelium-git`**: its name, substrate under mycelium, and
   the vision's "Mycelium" layers with it; the storage modules
   (`mycelium-topic-folder`, `mycelium-container-document`) importing an
   encoding, `mycelium-value-json`.
@@ -155,5 +169,5 @@ Each taken up when what it is in is dealt with:
 - `base-linux-haicc`: `haicc sources download` into haicc's own
   `sources/`.
 - The dispatcher, `tools/lib/dispatcher.js`: a bundle's entries, `/run`
-  the one executed with its arguments.
+  and `/deploy` the ones executed with their arguments.
 - `base-docs-haicc`: "Terms", unique URI, namespace, sources; `boot/`.

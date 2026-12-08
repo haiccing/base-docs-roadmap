@@ -13,17 +13,22 @@ where it is read; a fact once; large data pointed to.
   segments"): a session's span between two compactions (its start and
   end the others); a compaction is what the measure "context lost"
   watches.
-- **Kept in the development environment** (the human, 2026-12-03:
-  "keep the digests in [the development environment]"): private; the
-  human's words quoted in them stay out of the packages and
-  `roadmap-2`.
+- **Kept in `engineering-cpi`'s digest layers** (the human,
+  2026-12-07): public ("I am happy with it being public"); set up "such
+  that they can be easily truncated and out of history": "a digest
+  layer for the persistent data and then digest-... for housekept
+  data", `digests` (the measures, the types, its README, kept) and
+  `digest-<yyyy-mm>` (a month's findings and session-digests,
+  housekept; the month the unit, the human: "yes"), orphan branches
+  merged nowhere. Housekeeping drops findings and session-digests
+  only; a measure is kept, no longer recomputable once its findings
+  are gone (the human: "right").
 - **A structure of its own** (the human, 2026-12-03: "What about
   setting up a new structure for it, rather than mixing it with
-  existing data?"; Claude agreeing): `digests/` at the development
-  environment's root, not `steps/` (current state only, its history
-  git's): a folder per topic, a record a file under its 13-digit offset, the types as
-  `.avsc` beside them; the platform's own layout: the records move into
-  the dev tooling's mrepo as they are, each topic's variant laid there,
+  existing data?"; Claude agreeing): a folder per topic, a record a
+  file under its 13-digit offset, the types as `.avsc` beside them;
+  the platform's own layout: the records move into the dev tooling's
+  mrepo as they are, each topic's variant laid there,
   the types into its package.
 
 ## The structure
@@ -54,8 +59,8 @@ Settled: proposed by Claude, the human, 2026-12-03: "proposal agreed".
   (where the next digest resumes). Said: the segment's summary, no
   times or counts.
 - **`measure`**, a snapshot over a span of segments: derived,
-  recomputable, kept to compare over time; its span its segments'; the
-  five measures, the slips and the findings counted, what they say in
+  recomputable while its findings are kept; kept to compare over time;
+  its span its segments'; the five measures, the slips and the findings counted, what they say in
   words, not the numbers again. Times in the records ISO text (`base-docs-avro`, "Data shapes").
 - **Scales**: the latest record of a key supersedes, so a segment is
   digested from its last event on; append-only once the types are

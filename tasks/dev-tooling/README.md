@@ -132,5 +132,5 @@ transcripts and the commits, haici's feedback where a command takes it.
 
 ## Where
 
-**Where**: the digests in the development environment, `digests/`
+**Where**: the digests in `engineering-cpi`'s digest layers
 (`design/`); the rest to be designed.
